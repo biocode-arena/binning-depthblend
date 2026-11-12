@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1646" viewBox="0 0 480 1646" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How DepthBlend works</title>
+<desc id="figure-description">DepthBlend, binning: 12 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1645" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">DepthBlend</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">binning · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<path d="M174,315 V339" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,428 V452" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,541 V565" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,654 V678" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,746 V770" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,859 V883" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,972 V996" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,1085 V1109" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,1177 V1201" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,1290 V1314" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,1403 V1427" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M174,1534 V1558" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M125,112 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="contigs"/>
+<path d="M355,112 H324 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="depth"/>
+<path d="M332,712 H348 V1245.5 H332" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-bypass="0"/>
+<text x="356" y="982.71" font-size="11" fill="#56657a">Non-anchors</text>
+<g data-stage="profiles">
+<rect x="16" y="208" width="316" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="227.96" font-size="11" fill="#56657a" font-weight="600">Composition features</text>
+<text x="28" y="250.04" font-size="14" fill="#202c3a" font-weight="600">Count canonical four-mers</text>
+<text x="28" y="270.32" font-size="12" fill="#56657a">Read depth-table contigs and sample means;</text>
+<text x="28" y="285.32" font-size="12" fill="#56657a">count 136 normalised four-mer classes.</text>
+<text x="28" y="299.96" font-size="11" fill="#56657a">Drops: contigs absent from depth table</text>
+</g>
+<g data-stage="shape">
+<rect x="16" y="339" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="358.96" font-size="11" fill="#56657a" font-weight="600">Coverage features</text>
+<text x="28" y="381.04" font-size="14" fill="#202c3a" font-weight="600">Encode relative depth</text>
+<text x="28" y="401.32" font-size="12" fill="#56657a">Centre log1p depth per contig; robust-scale</text>
+<text x="28" y="416.32" font-size="12" fill="#56657a">columns, or zero if signal &lt;0.10.</text>
+</g>
+<g data-stage="magnitude">
+<rect x="16" y="452" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="471.96" font-size="11" fill="#56657a" font-weight="600">Coverage features</text>
+<text x="28" y="494.04" font-size="14" fill="#202c3a" font-weight="600">Encode depth magnitude</text>
+<text x="28" y="514.32" font-size="12" fill="#56657a">Robust-scale median log1p depth ×0.32; zero if</text>
+<text x="28" y="529.32" font-size="12" fill="#56657a">weighted spread &lt;0.08.</text>
+</g>
+<g data-stage="pca">
+<rect x="16" y="565" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="584.96" font-size="11" fill="#56657a" font-weight="600">Composition features</text>
+<text x="28" y="607.04" font-size="14" fill="#202c3a" font-weight="600">Reduce composition dimensions</text>
+<text x="28" y="627.32" font-size="12" fill="#56657a">Square roots; 18-D PCA (100 kb weight cap),</text>
+<text x="28" y="642.32" font-size="12" fill="#56657a">partial whitening, robust scaling.</text>
+</g>
+<g data-stage="anchors">
+<rect x="16" y="678" width="316" height="68" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="699.04" font-size="14" fill="#202c3a" font-weight="600">Select anchor candidates</text>
+<text x="28" y="719.32" font-size="12" fill="#56657a">Use ≥4 kb; if &lt;2 anchors, use ≥2 kb, then</text>
+<text x="28" y="734.32" font-size="12" fill="#56657a">longest if none. Query 18 hits per space.</text>
+</g>
+<g data-stage="pairs">
+<rect x="16" y="770" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="789.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
+<text x="28" y="812.04" font-size="14" fill="#202c3a" font-weight="600">Test depth and composition</text>
+<text x="28" y="832.32" font-size="12" fill="#56657a">Distance limits: (0.55,0.68); (0.32,0.92) at ≥15</text>
+<text x="28" y="847.32" font-size="12" fill="#56657a">kb; (0.16,1.65) at ≥3.5 kb.</text>
+</g>
+<g data-stage="graph">
+<rect x="16" y="883" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="902.96" font-size="11" fill="#56657a" font-weight="600">Graph construction</text>
+<text x="28" y="925.04" font-size="14" fill="#202c3a" font-weight="600">Connect anchor groups</text>
+<text x="28" y="945.32" font-size="12" fill="#56657a">Keep reciprocal links, or one-way links at</text>
+<text x="28" y="960.32" font-size="12" fill="#56657a">distances &lt;(0.10,0.48); group connected nodes.</text>
+</g>
+<g data-stage="split">
+<rect x="16" y="996" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="1008" width="8" height="8" transform="rotate(45 32 1012)" fill="#D55E00"/>
+<text x="40" y="1015.96" font-size="11" fill="#56657a" font-weight="600">Clustering core</text>
+<text x="28" y="1038.04" font-size="14" fill="#202c3a" font-weight="600">Bisect components</text>
+<text x="28" y="1058.32" font-size="12" fill="#56657a">Recursive 2-means: depth gap &gt;0.045, then</text>
+<text x="28" y="1073.32" font-size="12" fill="#56657a">composition &gt;0.52; gap/spread &gt;3.5.</text>
+</g>
+<g data-stage="cores">
+<rect x="16" y="1109" width="316" height="68" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1130.04" font-size="14" fill="#202c3a" font-weight="600">Choose cores and centroids</text>
+<text x="28" y="1150.32" font-size="12" fill="#56657a">Keep ≥100 kb, or ≥5 contigs and ≥50 kb; else</text>
+<text x="28" y="1165.32" font-size="12" fill="#56657a">each anchor. Use √L-weighted centroids.</text>
+</g>
+<g data-stage="scores">
+<rect x="16" y="1201" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="1213" width="8" height="8" transform="rotate(45 32 1217)" fill="#D55E00"/>
+<text x="40" y="1220.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
+<text x="28" y="1243.04" font-size="14" fill="#202c3a" font-weight="600">Score candidate cores</text>
+<text x="28" y="1263.32" font-size="12" fill="#56657a">For up to 8 depth-nearest cores, sum scaled</text>
+<text x="28" y="1278.32" font-size="12" fill="#56657a">squared distances; ν = √(4000/max(L,1000)).</text>
+</g>
+<g data-stage="override">
+<rect x="16" y="1314" width="316" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1333.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If 2+ cores</text>
+<text x="28" y="1356.04" font-size="14" fill="#202c3a" font-weight="600">Prefer distinct coverage</text>
+<text x="28" y="1376.32" font-size="12" fill="#56657a">Override with nearest depth core if distance</text>
+<text x="28" y="1391.32" font-size="12" fill="#56657a">&lt;0.22 + 0.08ν and runner-up gap &gt;0.45.</text>
+</g>
+<g data-stage="assign">
+<rect x="16" y="1427" width="316" height="107" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1446.96" font-size="11" fill="#56657a" font-weight="600">Refinement</text>
+<text x="28" y="1469.04" font-size="14" fill="#202c3a" font-weight="600">Assign contigs and write bins</text>
+<text x="28" y="1489.32" font-size="12" fill="#56657a">Recruit non-core contigs ≥1.5 kb if score &lt;2.15</text>
+<text x="28" y="1504.32" font-size="12" fill="#56657a">or override; write contig–bin labels.</text>
+<text x="28" y="1518.96" font-size="11" fill="#56657a">Drops: unassigned contigs</text>
+</g>
+<g data-input="contigs">
+<rect x="16" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="125" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Contigs</text>
+<text x="125" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g data-input="depth">
+<rect x="246" y="64" width="218" height="48" fill="#edf2f3" rx="6"/>
+<text x="355" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Depth table</text>
+<text x="355" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">mean, variance per sample</text>
+</g>
+<g data-input="bams">
+<rect x="402.926" y="136" width="61.0736" height="48" fill="none" rx="6" stroke="#7d8a97" stroke-dasharray="4 3"/>
+<text x="433.463" y="156.68" font-size="13" fill="#56657a" font-weight="600" text-anchor="middle">BAMs</text>
+<text x="433.463" y="173.96" font-size="11" fill="#56657a" text-anchor="middle">not read</text>
+</g>
+<g>
+<rect x="16" y="1558" width="316" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="174" y="1578.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Bin labels</text>
+<text x="174" y="1595.96" font-size="11" fill="#56657a" text-anchor="middle">contig and bin TSV</text>
+</g>
+<rect x="16" y="1624" width="8" height="8" transform="rotate(45 20 1628)" fill="#D55E00"/>
+<text x="30" y="1631.96" font-size="11" fill="#56657a">step uses a method outside the reference library (figure 2)</text>
+</svg>
