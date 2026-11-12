@@ -131,7 +131,7 @@
     {
       "id": "shape",
       "title": "Encode relative depth",
-      "detail": "Centre log1p depth per contig; robust-scale columns, or zero if signal <0.10.",
+      "detail": "Centre log1p depth per contig; robust-scale columns, or zero if weighted spread <0.10.",
       "methods": [
         "coverage_features/relative_profile/normalised_profile"
       ],
@@ -669,7 +669,7 @@
     {
       "id": "cores",
       "title": "Choose cores and centroids",
-      "detail": "Keep ≥100 kb, or ≥5 contigs and ≥50 kb; else each anchor. Use √L-weighted centroids.",
+      "detail": "Keep ≥100 kb, or ≥5 contigs and ≥50 kb; else each anchor. Use √length-weighted centroids.",
       "methods": [],
       "condition": null,
       "drops": null,

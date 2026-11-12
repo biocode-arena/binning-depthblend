@@ -22,9 +22,12 @@ Rank 17 of 24 in the binning Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How DepthBlend works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot. ◆ step uses a method outside the reference library (figure 2).*
 
-It derives coverage-shape and abundance features from the depth table and reduces square-root-transformed canonical tetranucleotide frequencies with length-weighted principal component analysis.
-Neighbor searches among longer anchor contigs supply candidate edges, which are filtered by coverage and composition distance to form connected components.
-Components are split when fitted modes are sufficiently separated, and eligible remaining contigs are assigned to nearby core bins through joint-distance or distinctive-coverage tests.
+- Derive coverage-shape and abundance features from the depth table
+- Reduce square-root canonical tetranucleotide frequencies with length-weighted principal component analysis
+- Find candidate edges by neighbor searches among longer anchor contigs
+- Form connected components from edges that pass filters on coverage and composition distances
+- Split components whose fitted modes are sufficiently separated
+- Recruit eligible remaining contigs through joint-distance or distinctive-coverage tests
 
 ## Design compared with established tools
 
